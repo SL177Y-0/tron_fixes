@@ -1,0 +1,17 @@
+[package]
+name = "evm-client"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ethers = { workspace = true, features = ["ws", "rustls"] }
+anyhow = { workspace = true }
+log = { workspace = true }
+bridge-common = { path = "../../primitives/bridge-common" }
+
+[dev-dependencies]
+tokio = { workspace = true }

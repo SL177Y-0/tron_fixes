@@ -1,0 +1,2 @@
+#NVCC_PREPEND_FLAGS="-arch=sm_89" cargo b -r --bin prover --features cuda
+RUST_LOG=gradium=trace,relayer=debug ./target/release/prover --network bsc --evm-rpc-url wss://multi-wiser-panorama.bsc-testnet.quiknode.pro/8d70407f9340243e83372aac83df81bf6eec6209 --bridge-contract-address 0x3Af78EBb76E35568205eC8563BEFA6F790Cf19e0 --gradium-rpc-url ws://localhost:9944 --signer-private-key 0x5fb92d6e98884f76de468fa3f6278f8807c48bebc13595d45af5bdc4da702133

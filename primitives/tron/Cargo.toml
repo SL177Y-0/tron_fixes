@@ -1,0 +1,70 @@
+[package]
+name = "tron-primitives"
+version = "1.0.0"
+# license.workspace = true
+# authors.workspace = true
+# homepage.workspace = true
+# repository.workspace = true
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+scale_codec = { package = "parity-scale-codec", version = "3.6", default-features = false }
+scale-info = { version = "2.11", default-features = false, features = ["derive"] }
+sp-runtime = { version = "31.0", default-features = false, features = ["serde"] }
+sp-core = { version = "31.0", default-features = false }
+frame-support = { version = "31.0", default-features = false }
+sp-std = { version = "11.0", default-features = false }
+sp-io = { version = "33.0", default-features = false }
+# bridge-common is part of the parent workspace; keep std feature reference but disable path for standalone
+# bridge-common = {path = "../bridge-common", default-features = false}
+hex = { version = "0.4", default-features = false }
+anyhow = { version = "1.0", default-features = false }
+prost = { version = "0.13", default-features = false, features = ["derive"] }
+prost-types = { version = "0.13", default-features = false }
+byteorder = { version = "1.5", default-features = false }
+bs58 = { version = "0.5", default-features = false }
+libsecp256k1 = { version = "0.7.2", optional = true }
+
+[build-dependencies]
+prost-build = "0.13.5"
+
+[dev-dependencies]
+# tokio used for async tests that connect to node; keep it optional for local std builds
+tokio = { version = "1", features = ["rt-multi-thread","macros","time"] }
+# tron-client was a workspace path; comment it out to keep this crate standalone
+# tron-client = {path = "../../network-clients/tron"}
+serde_json = { version = "1", default-features = true }
+bincode = { version = "2.0.0-rc.3" }
+hex = { version = "0.4", default-features = true }
+
+[[example]]
+name = "basic_usage"
+path = "examples/basic_usage.rs"
+
+[[example]]
+name = "block_verification"
+path = "examples/block_verification.rs"
+
+[[example]]
+name = "light_client"
+path = "examples/light_client.rs"
+
+[features]
+default= ["std"]
+std = [
+    "bs58/std",
+    "hex/std",
+    "frame-support/std",
+    "scale_codec/std",
+    "scale-info/std",
+    "sp-runtime/std",
+    "sp-core/std",
+    "sp-std/std",
+    "sp-io/std",
+    # "bridge-common/std",
+    "prost/std",
+    "prost-types/std",
+    "byteorder/std",
+    "libsecp256k1"
+]

@@ -1,0 +1,47 @@
+[package]
+name = "prover"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+log = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+scale-codec = { workspace = true }
+hex = {workspace = true}
+quantova_methods = { path = "../quantova_methods" }
+risc0-zkvm = "2.2.0"
+risc0-ethereum-contracts = { git = "https://github.com/risc0/risc0-ethereum.git", tag = "v2.2.2" }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+gradium-client = { path = "../../../../network-clients/gradium" }
+tokio = { workspace = true }
+grandpa-primitives = { path = "../../../../primitives/grandpa" }
+bridge-common = { path = "../../../../primitives/bridge-common" }
+sp-core = { workspace = true }
+
+# Optional dependencies based on features
+ethers = { workspace = true, optional = true }
+evm-client = { path = "../../../../network-clients/evm", optional = true }
+tron-client = { path = "../../../../network-clients/tron", optional = true }
+
+[features]
+# Chain-specific features - only one can be enabled at a time
+evm = [
+    "dep:ethers",
+    "dep:evm-client",
+    "risc0-zkvm/prove"
+]
+
+tron = [
+    "dep:tron-client",
+    "risc0-zkvm/prove"
+]
+
+# CUDA support - can be combined with either chain only on x86 machines
+cuda = [
+    "risc0-zkvm/cuda"
+]

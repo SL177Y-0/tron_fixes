@@ -1,0 +1,32 @@
+[package]
+name = "eth-relayer"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+hex = {workspace = true}
+env_logger = { workspace = true }
+log = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+gradium-client = { path = "../../../network-clients/gradium" }
+bridge-common = { path = "../../../primitives/bridge-common" }
+ethereum-primitives = { path = "../../../primitives/ethereum" }
+futures-util = { workspace = true }
+ethers = { workspace = true }
+subxt-signer = { workspace = true }
+scale-codec = { workspace = true }
+sync-committee-prover = { workspace = true }
+sync-committee-verifier = { workspace = true }
+sync-committee-primitives = { workspace = true }
+reqwest-eventsource = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+rlp-derive = { workspace = true, default-features = false }
+rlp = { workspace = true, default-features = false }
+ssz-rs = { git = "https://github.com/polytope-labs/ssz-rs", branch = "main", default-features = false }

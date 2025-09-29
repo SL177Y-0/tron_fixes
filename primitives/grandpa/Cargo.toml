@@ -1,0 +1,30 @@
+[package]
+name = "grandpa-primitives"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+frame-support = {workspace = true, default-features = false}
+sp-io = {workspace = true, default-features = false}
+sp-core = {workspace = true, default-features = false}
+scale-codec = { workspace = true, default-features = false }
+primitive-types = {workspace = true, default-features = false}
+grandpa-verifier-primitives = {workspace = true, default-features = false}
+ethers-core = {version = "2.0.14", default-features = false}
+bridge-common = {path = "../bridge-common", default-features = false}
+
+[features]
+default=["std"]
+std = [
+    "bridge-common/std",
+    "scale-codec/std",
+    "frame-support/std",
+    "sp-io/std",
+    "sp-core/std",
+    "primitive-types/std",
+    "grandpa-verifier-primitives/std",
+]

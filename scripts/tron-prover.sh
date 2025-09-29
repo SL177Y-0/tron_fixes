@@ -1,0 +1,2 @@
+#NVCC_PREPEND_FLAGS="-arch=sm_89" cargo b -r --bin prover --features cuda
+RUST_LOG=gradium=trace,relayer=debug ./target/release/prover --network tron --tron-rpc-url http://grpc.nile.trongrid.io:50051/ --tron-api-key "" --bridge-contract-address TVoe89YSUg5cK6ht1VBqHBvv154CN9AtjS --gradium-rpc-url ws://localhost:9944 --signer-private-key 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef

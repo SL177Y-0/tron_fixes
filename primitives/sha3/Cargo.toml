@@ -1,0 +1,38 @@
+[package]
+name = "sha3-substrate-hashing"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+sp-core = {workspace = true}
+sp-runtime = {workspace = true}
+scale-info = { features = ["derive"], workspace = true}
+scale-codec = { features = ["derive"], workspace = true}
+sp-trie = { optional = true, workspace = true }
+hash256-std-hasher = {version = "0.15.2", default-features = false}
+serde = { features = ["alloc", "derive"], workspace = true }
+sp-runtime-interface = {workspace = true, default-features = false}
+sha3 = {version = "0.11.0-pre.5", default-features = false}
+
+[features]
+default = ["std"]
+std = [
+    "sp-trie/std",
+    "sp-runtime-interface/std",
+    "sp-core/std",
+    "sp-runtime/std",
+    "scale-info/std",
+    "scale-codec/std",
+    "serde/std",
+    "sha3/std"
+]
+
+# Serde support without relying on std features.
+serde = [
+    "scale-info/serde",
+    "sp-core/serde",
+]

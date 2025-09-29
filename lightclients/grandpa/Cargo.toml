@@ -1,0 +1,48 @@
+[package]
+name = "grandpa"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+sp-state-machine = {workspace = true, default-features = false}
+sp-core = {workspace = true, default-features = false}
+sp-trie = {workspace = true, default-features = false}
+sp-runtime = {workspace = true, default-features = false}
+scale-codec = {workspace = true, default-features = false}
+grandpa-primitives = {path="../../primitives/grandpa", default-features = false}
+bridge-common = {path="../../primitives/bridge-common", default-features = false}
+grandpa-verifier = {workspace = true, default-features = false}
+grandpa-verifier-primitives = {workspace = true, default-features = false}
+finality-grandpa = {workspace = true, default-features = false}
+anyhow = {workspace = true, default-features = false}
+primitive-types = {workspace = true, default-features = false}
+sha3-substrate-hashing = {path = "../../primitives/sha3", default-features = false}
+
+[dev-dependencies]
+gradium-client = {path = "../../network-clients/gradium"}
+tokio = "1.44.0"
+grandpa-prover = {workspace = true}
+ismp = {workspace = true}
+env_logger = {workspace = true}
+
+[features]
+default=["std"]
+std = [
+    "sha3-substrate-hashing/std",
+    "bridge-common/std",
+    "scale-codec/std",
+    "sp-state-machine/std",
+    "sp-core/std",
+    "sp-trie/std",
+    "sp-runtime/std",
+    "grandpa-primitives/std",
+    "grandpa-verifier/std",
+    "finality-grandpa/std",
+    "anyhow/std",
+    "grandpa-verifier-primitives/std",
+    "primitive-types/std",
+]

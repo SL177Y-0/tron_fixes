@@ -1,0 +1,30 @@
+[package]
+name = "tron-client"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+build = "build.rs"
+
+[dependencies]
+tron-primitives = { path ="../../primitives/tron"}
+tonic = { workspace = true, features = ["tls-native-roots","transport","codegen","prost"]}
+anyhow = { workspace = true}
+rustls = { workspace = true}
+sp-core = { workspace = true}
+sp-io = {workspace = true}
+base58 = { workspace = true}
+hex = { workspace = true}
+bs58 = { workspace = true}
+prost = {workspace = true, features = ["derive"]}
+once_cell = "1.19.0"
+prost-types = {workspace = true}
+
+[dev-dependencies]
+tokio = {workspace = true}
+
+[build-dependencies]
+tonic-build = "0.13.1"
+prost-build = "0.13.5"

@@ -1,0 +1,3 @@
+# ALith used for gradium signer
+#cargo b -r --bin bsc-relayer
+RUST_LOG=bsc=debug ./target/release/bsc-relayer --bsc-bridge-contract 0x0d31EcEABeD7D4022a85045b79A038a21A6A10D6 --bsc-rpc-url wss://multi-wiser-panorama.bsc-testnet.quiknode.pro/8d70407f9340243e83372aac83df81bf6eec6209 --gradium-rpc-url ws://localhost:9944 --gradium-seed-phrase "bottom drive obey lake curtain smoke basket hold race lonely fit walk"

@@ -1,0 +1,24 @@
+[package]
+name = "bsc-relayer"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+env_logger = { workspace = true }
+log = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+evm-client = { path = "../../../network-clients/evm" }
+gradium-client = { path = "../../../network-clients/gradium" }
+geth-primitives = { workspace = true }
+bsc-primitives = { path = "../../../primitives/bsc" }
+bridge-common = { path = "../../../primitives/bridge-common" }
+futures-util = "0.3.31"
+ethers = { workspace = true }
+subxt-signer = { workspace = true, features = ["subxt"] }
+scale-codec = { workspace = true }

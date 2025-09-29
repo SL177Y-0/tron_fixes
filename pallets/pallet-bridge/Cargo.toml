@@ -1,0 +1,90 @@
+[package]
+name = "pallet-bridge"
+description = "FRAME pallet verifying BSC/Ethereum headers and processing inward/outward transfers"
+version = "1.0.0"
+license = "Unlicense"
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+publish = false
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+scale-codec = { features = ["derive"], workspace = true, default-features = false }
+scale-info = { features = ["derive"], workspace = true, default-features = false }
+frame-benchmarking = { optional = true, workspace = true, default-features = false }
+sp-runtime = { workspace = true, default-features = false }
+sp-std = { workspace = true, default-features = false }
+frame-support = { workspace = true, default-features = false }
+frame-system = { workspace = true, default-features = false }
+ethereum-triedb = { workspace = true, default-features = false }
+anyhow = { workspace = true, default-features = false }
+primitive-types = { workspace = true, default-features = false }
+trie-db = { workspace = true, default-features = false }
+rlp = { workspace = true, default-features = false }
+geth-primitives = { workspace = true, default-features = false }
+ismp = { workspace = true, default-features = false }
+sync-committee-primitives = { workspace = true, default-features = false }
+sync-committee-verifier = { workspace = true, default-features = false }
+bsc-primitives = { path = "../../primitives/bsc", default-features = false }
+ethereum-primitives = { path = "../../primitives/ethereum", default-features = false }
+tron-primitives = { path = "../../primitives/tron", default-features = false }
+bridge-common = { path = "../../primitives/bridge-common", default-features = false }
+sp-core = { workspace = true, default-features = false }
+ethbloom = { version = "0.13.0", default-features = false }
+pallet-assets = {workspace = true, default-features = false}
+serde = { workspace = true, default-features = false, features = ["derive", "alloc"] }
+serde_json = { workspace = true, default-features = false}
+log = { workspace = true, default-features = false }
+
+[dev-dependencies]
+sp-io = { workspace = true, default-features = false }
+pallet-balances = { workspace = true, default-features = false }
+
+
+[features]
+default = ["std"]
+std = [
+    "serde_json/std",
+    "serde/std",
+    "pallet-assets/std",
+    "bridge-common/std",
+    "ethbloom/std",
+    "scale-codec/std",
+    "scale-info/std",
+    "frame-benchmarking?/std",
+    "frame-support/std",
+    "frame-system/std",
+    "sp-std/std",
+    "sp-runtime/std",
+    "sp-core/std",
+    "sp-io/std",
+    "ethereum-triedb/std",
+    "anyhow/std",
+    "primitive-types/std",
+    "trie-db/std",
+    "rlp/std",
+    "geth-primitives/std",
+    "ismp/std",
+    "sync-committee-primitives/std",
+    "sync-committee-verifier/std",
+    "bsc-primitives/std",
+    "ethereum-primitives/std",
+    "tron-primitives/std",
+    "pallet-balances/std",
+    "log/std"
+]
+runtime-benchmarks = [
+    "frame-benchmarking/runtime-benchmarks",
+    "frame-support/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+    "sp-runtime/runtime-benchmarks",
+    
+]
+try-runtime = [
+    "frame-support/try-runtime",
+    "frame-system/try-runtime",
+]

@@ -1,0 +1,207 @@
+[package]
+name = "quantova-runtime"
+version = "1.0.0"
+license = "Apache-2.0"
+description = "Runtime module of the quantova network."
+publish = false
+authors = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+scale-codec = { workspace = true }
+scale-info = { workspace = true }
+log = { workspace = true }
+
+# Substrate
+sp-api = { workspace = true }
+sp-block-builder = { workspace = true }
+sp-consensus-babe = { workspace = true }
+sp-consensus-grandpa = { workspace = true }
+sp-core = { workspace = true }
+sp-genesis-builder = { workspace = true }
+sp-inherents = { workspace = true }
+sp-offchain = { workspace = true }
+sp-runtime = { workspace = true }
+sp-session = { workspace = true }
+sp-transaction-pool = { workspace = true }
+sp-version = { workspace = true }
+# Substrate FRAME
+frame-benchmarking = { workspace = true, optional = true }
+frame-executive = { workspace = true }
+frame-support = { workspace = true, features = ["experimental"] }
+frame-system = { workspace = true }
+frame-system-benchmarking = { workspace = true, optional = true }
+frame-system-rpc-runtime-api = { workspace = true }
+pallet-balances = { workspace = true, features = ["insecure_zero_ed"] }
+pallet-grandpa = { workspace = true }
+pallet-sudo = { workspace = true }
+pallet-timestamp = { workspace = true }
+pallet-authorship = { workspace = true }
+pallet-transaction-payment = { workspace = true }
+pallet-transaction-payment-rpc-runtime-api = { workspace = true }
+
+# Babe, NPoS, Beefy
+pallet-babe = { workspace = true }
+pallet-session = { workspace = true}
+pallet-staking-reward-curve = { workspace = true}
+pallet-staking = {workspace = true}
+frame-election-provider-support = {workspace = true}
+pallet-election-provider-multi-phase = {workspace = true}
+sp-staking = {workspace = true}
+sp-io = {workspace = true}
+pallet-bags-list =  {workspace = true}
+pallet-offences = {workspace = true}
+pallet-mmr = {workspace = true}
+pallet-beefy-mmr = {workspace = true}
+pallet-beefy = {workspace = true}
+pallet-state-trie-migration = {workspace = true}
+pallet-authority-discovery = {workspace = true}
+sp-consensus-beefy ={workspace = true}
+sp-authority-discovery ={workspace = true}
+pallet-staking-runtime-api = {workspace = true}
+# Frontier
+fp-account = { workspace = true, features = ["serde"] }
+fp-evm = { workspace = true, features = ["serde"] }
+fp-rpc = { workspace = true }
+fp-self-contained = { workspace = true, features = ["serde"] }
+# Frontier FRAME
+pallet-base-fee = { workspace = true }
+pallet-dynamic-fee = { workspace = true }
+pallet-ethereum = { workspace = true }
+pallet-evm = { workspace = true }
+pallet-im-online = { workspace = true }
+pallet-evm-chain-id = { workspace = true }
+pallet-evm-precompile-modexp = { workspace = true }
+pallet-evm-precompile-sha3fips = { workspace = true }
+pallet-evm-precompile-simple = { workspace = true }
+pallet-assets = {workspace = true}
+pallet-referenda = {workspace = true }
+pallet-scheduler = {workspace = true }
+pallet-preimage = {workspace = true }
+pallet-conviction-voting = {workspace = true}
+frame-metadata-hash-extension = {workspace = true}
+ethereum = { workspace = true}
+# Local deps
+sha3-substrate-hashing = {path ="../primitives/sha3", default-features = false}
+pallet-bridge = {path= "../pallets/pallet-bridge", default-features = false}
+pallet-naming-service = {path= "../pallets/pallet-naming-service", default-features = false}
+pallet-foreign-assets-precompile = {path = "../precompiles/pallet-foreign-assets-precompile", default-features = false}
+
+
+[build-dependencies]
+substrate-wasm-builder = { workspace = true, optional = true }
+
+[features]
+default = ["std", "with-rocksdb-weights"]
+with-rocksdb-weights = []
+with-paritydb-weights = []
+# Enable the metadata hash generation.
+#
+# This is hidden behind a feature because it increases the compile time.
+# The wasm binary needs to be compiled twice, once to fetch the metadata,
+# generate the metadata hash and then a second time with the
+# `RUNTIME_METADATA_HASH` environment variable set for the `CheckMetadataHash`
+# extension.
+metadata-hash = ["substrate-wasm-builder/metadata-hash"]
+
+# A convenience feature for enabling things when doing a build
+# for an on-chain release.
+on-chain-release-build = ["metadata-hash"]
+
+std = [
+	"ethereum/std",
+	# Babe & NPoS
+	"pallet-babe/std",
+	"pallet-session/std",
+	"pallet-staking/std",
+	"pallet-staking-runtime-api/std",
+	"frame-election-provider-support/std",
+	"pallet-election-provider-multi-phase/std",
+	"pallet-bags-list/std",
+	"pallet-offences/std",
+	"sp-staking/std",
+	"sp-io/std",
+	"pallet-mmr/std",
+	"pallet-beefy-mmr/std",
+	"pallet-beefy/std",
+	"pallet-im-online/std",
+	"pallet-state-trie-migration/std",
+	"sp-consensus-beefy/std",
+	"sp-authority-discovery/std",
+	"pallet-authority-discovery/std",
+	# QR Hashing
+	"sha3-substrate-hashing/std",
+	"scale-codec/std",
+	"scale-info/std",
+	# Substrate
+	"sp-api/std",
+	"sp-block-builder/std",
+	"sp-consensus-babe/std",
+	"sp-consensus-grandpa/std",
+	"sp-core/std",
+	"sp-genesis-builder/std",
+	"sp-inherents/std",
+	"sp-offchain/std",
+	"sp-runtime/std",
+	"sp-session/std",
+	"sp-transaction-pool/std",
+	"sp-version/std",
+	"substrate-wasm-builder",
+	# Substrate FRAME
+	"frame-benchmarking/std",
+	"frame-executive/std",
+	"frame-support/std",
+	"frame-system/std",
+	"frame-system-rpc-runtime-api/std",
+	"frame-system-benchmarking?/std",
+	"pallet-balances/std",
+	"pallet-grandpa/std",
+	"pallet-sudo/std",
+	"pallet-timestamp/std",
+	"pallet-authorship/std",
+	"pallet-transaction-payment/std",
+	"pallet-transaction-payment-rpc-runtime-api/std",
+	"pallet-assets/std",
+	# Frontier
+	"fp-account/std",
+	"fp-evm/std",
+	"fp-rpc/std",
+	"fp-self-contained/std",
+	# Frontier FRAME
+	"pallet-base-fee/std",
+	"pallet-dynamic-fee/std",
+	"pallet-ethereum/std",
+	"pallet-evm/std",
+	"pallet-evm-chain-id/std",
+	"pallet-evm-precompile-modexp/std",
+	"pallet-evm-precompile-sha3fips/std",
+	"pallet-evm-precompile-simple/std",
+	"pallet-foreign-assets-precompile/std",
+	"pallet-bridge/std",
+	"pallet-naming-service/std",
+
+	"pallet-referenda/std",
+	"pallet-scheduler/std",
+	"pallet-preimage/std",
+	"pallet-conviction-voting/std",
+	"frame-metadata-hash-extension/std"
+]
+runtime-benchmarks = [
+	"frame-benchmarking/runtime-benchmarks",
+	"frame-system-benchmarking/runtime-benchmarks",
+	"frame-system/runtime-benchmarks",
+	"pallet-balances/runtime-benchmarks",
+	"pallet-grandpa/runtime-benchmarks",
+	"pallet-timestamp/runtime-benchmarks",
+	"pallet-sudo/runtime-benchmarks",
+	"pallet-ethereum/runtime-benchmarks",
+	"pallet-evm/runtime-benchmarks",
+	"pallet-bridge/runtime-benchmarks",
+	"pallet-naming-service/runtime-benchmarks",
+	"pallet-staking/runtime-benchmarks",
+	"pallet-im-online/runtime-benchmarks",
+]

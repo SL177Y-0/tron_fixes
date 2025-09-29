@@ -1,0 +1,26 @@
+[package]
+name = "tron-relayer"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+tokio = {workspace = true, features = ["rt-multi-thread"]}
+anyhow = {workspace = true}
+hex = {workspace = true}
+tron-client = { path = "../../../network-clients/tron" }
+gradium-client = { path = "../../../network-clients/gradium" }
+clap = { workspace = true, features = ["derive"] }
+tron-primitives = {path = "../../../primitives/tron"}
+scale-codec = {workspace = true}
+sp-runtime = { workspace = true}
+log = {workspace = true}
+env_logger = {workspace = true}
+subxt-signer = { workspace = true }
+serde_json = {workspace = true}
+prost = {workspace = true}
+
+[dev-dependencies]
+indicatif = "0.17"
+futures = "0.3"
+bincode = "2.0.1"
+num_cpus = "1"

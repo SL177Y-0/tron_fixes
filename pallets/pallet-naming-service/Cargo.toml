@@ -1,0 +1,48 @@
+[package]
+name = "pallet-naming-service"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+frame-support = { default-features = false, workspace = true}
+frame-system  = { default-features = false, workspace = true }
+sp-runtime    = { default-features = false, workspace = true }
+sp-std        = { default-features = false, workspace = true}
+sp-core        = { default-features = false, workspace = true}
+sp-io         = { default-features = false, workspace = true }
+scale-codec = { features = ["derive"], workspace = true, default-features = false }
+scale-info = { features = ["derive"], workspace = true, default-features = false }
+idna = { version = "1", default-features = false, features = ["alloc", "compiled_data"] }
+frame-benchmarking = { default-features = false, optional = true, workspace = true }
+
+[features]
+default = ["std"]
+std = [
+    "frame-support/std",
+    "frame-system/std",
+    "sp-runtime/std",
+    "sp-std/std",
+    "sp-core/std",
+    "sp-io/std",
+    "scale-codec/std",
+    "scale-info/std",
+    "idna/std",
+    "pallet-balances/std",
+    "frame-benchmarking?/std",
+]
+runtime-benchmarks = [
+    "frame-benchmarking/runtime-benchmarks",
+    "frame-support/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+    "sp-runtime/runtime-benchmarks",
+    "pallet-balances/runtime-benchmarks",
+]
+try-runtime = [
+    "frame-support/try-runtime",
+    "frame-system/try-runtime",
+    "pallet-balances/try-runtime",
+]
+
+[dev-dependencies]
+sp-io = { default-features = false, workspace = true }
+pallet-balances = { default-features = false, workspace = true } 

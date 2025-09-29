@@ -1,0 +1,37 @@
+[package]
+name = "gradium-client"
+version = "1.0.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ismp = {workspace = true, default-features = true}
+alloy = {workspace = true}
+serde = {workspace = true}
+subxt = {workspace = true}
+subxt-rpcs = {workspace = true}
+anyhow = {workspace = true}
+hex-literal = {workspace = true}
+serde_derive = {workspace = true}
+scale-codec = { workspace = true }
+subxt-signer = {workspace = true, features = ["unstable-eth"]}
+grandpa-primitives = {path="../../primitives/grandpa", default-features = true}
+grandpa-verifier-primitives = {workspace = true, default-features = true}
+grandpa-verifier = {workspace = true, default-features = true}
+finality-grandpa = {workspace = true}
+sp-runtime = {workspace = true, features = ["serde"]}
+sp-core = {workspace = true}
+sp-consensus-grandpa = {workspace = true}
+log = {workspace = true}
+bridge-common = {path="../../primitives/bridge-common"}
+sha3-substrate-hashing = {path = "../../primitives/sha3"}
+tron-primitives = {path = "../../primitives/tron"}
+futures-timer = "3.0.3"
+serde_json = {workspace = true}
+
+[dev-dependencies]
+tokio = {workspace = true}
+env_logger = { workspace = true}

@@ -1,0 +1,2 @@
+# ALith used for gradium signer
+RUST_LOG=eth=debug,sync-committee-prover=trace ./target/release/eth-relayer --ethereum-bridge-contract 0xDf751D7861e1537f169a403df03F8Bc8648F9f76 --ethereum-rpc-url https://warmhearted-light-cloud.quiknode.pro/dc46ee6126b21d70b150307530aa1a084ded2545 --gradium-rpc-url ws://localhost:9944 --gradium-seed-phrase "bottom drive obey lake curtain smoke basket hold race lonely fit walk"

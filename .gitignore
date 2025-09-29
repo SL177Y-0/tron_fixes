@@ -1,0 +1,14 @@
+/target
+.idea/
+.DS_Store
+
+/scripts/examples/node_modules
+/lightclients/tron/googleapis/*
+/lightclients/tron/protocol/*
+/relayers/inward/tron-relayer/tron_methods/guest/target
+/relayers/outward/evm/quantova_methods/grandpa/target
+/.vscode/settings.json
+/network-clients/tron/protocol/
+/network-clients/tron/googleapis/
+/primitives/tron/googleapis/
+/primitives/tron/protocol/

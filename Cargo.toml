@@ -1,0 +1,203 @@
+[workspace.package]
+license = "Apache-2.0"
+authors = ["Gradium Network <info@gradium.io>"]
+homepage = "https://gradium.io"
+repository = "https://github.com/GradeLabz/gradium-node.git"
+edition = "2021"
+
+[workspace]
+members = [
+    "lightclients/*",
+    "network-clients/*",
+    "node",
+    "pallets/*",
+    "precompiles/pallet-foreign-assets-precompile",
+    "primitives/*",
+    "relayers/inward/bsc-relayer",
+    "relayers/inward/eth-relayer",
+    "relayers/inward/tron-relayer",
+    "relayers/outward/evm/prover",
+    "runtime",
+]
+resolver = "2"
+
+[workspace.dependencies]
+pallet-babe = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-session = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-staking-reward-curve = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-staking = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-election-provider-support = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-election-provider-multi-phase = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-elections-phragmen = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-staking = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-bags-list = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-offences = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+serde = { version = "1.0.214", default-features = false }
+sp-trie = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-runtime-interface = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+scale-codec = { package = "parity-scale-codec", version = "3.7.0", default-features = false, features = ["derive"] }
+log = { version = "0.4.22", default-features = false }
+hex = { version = "0.4.3", default-features = false }
+hex-literal = "1.0.0"
+async-trait = "0.1"
+sc-chain-spec = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+gradium-runtime = { path = "./runtime", default-features = false }
+clap = { version = "4.5.10", features = ["derive"] }
+frame-benchmarking-cli = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-metadata-hash-extension = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-system = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+futures = { version = "0.3.30" }
+jsonrpsee = { version = "0.24.9" }
+pallet-transaction-payment = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-transaction-payment-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-basic-authorship = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-cli = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-client-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+mmr-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-babe-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-grandpa-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-beefy-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-rpc-spec-v2 = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-sync-state-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+substrate-state-trie-migration-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-consensus = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+mmr-gadget = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-storage-monitor = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-transaction-storage-proof = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-std = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-slots = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-authority-discovery = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-babe = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-beefy = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-consensus-beefy = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-consensus-manual-seal = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sp-application-crypto = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-rpc-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-executor = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sp-keystore = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-network = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-network-sync = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+sc-offchain = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-service = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-telemetry = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-transaction-pool = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-transaction-pool-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+serde_json = { version = "1.0.127", default-features = false }
+sp-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-block-builder = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-blockchain = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-consensus-babe = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-consensus-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-core = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-inherents = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-io = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-keyring = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+substrate-frame-rpc-system = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+substrate-build-script-utils = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-benchmarking = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-executive = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-support = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-system-benchmarking = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+frame-system-rpc-runtime-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-balances = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-referenda = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-scheduler = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-preimage = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-conviction-voting = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+
+pallet-sudo = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-assets = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-authorship = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-transaction-payment-rpc-runtime-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+scale-info = { version = "2.11.6", default-features = false }
+sp-genesis-builder = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-offchain = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-session = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-transaction-pool = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-version = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+substrate-wasm-builder = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+fp-account = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fp-evm = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fp-rpc = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fp-self-contained = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-api = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-cli = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-consensus = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-db = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-mapping-sync = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-rpc = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-rpc-core = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fc-storage = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+fp-dynamic-fee = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-base-fee = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-dynamic-fee = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-ethereum = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-evm = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-evm-chain-id = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-evm-precompile-modexp = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-evm-precompile-sha3fips = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+precompile-utils =  { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+precompile-utils-macro =  { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "master" }
+pallet-evm-precompile-simple = { git = "https://github.com/polkadot-evm/frontier.git", default-features = false, branch = "stable2503" }
+pallet-mmr = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-im-online = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-beefy-mmr = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-beefy = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-state-trie-migration = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-authority-discovery = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-authority-discovery = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+pallet-staking-runtime-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sc-sysinfo = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-mmr-primitives = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+sp-state-machine = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+anyhow = { version = "1.0.97", default-features = false }
+alloy = { version = "1.0.23", default-features = false }
+ethers = {git = "https://github.com/polytope-labs/ethers-rs", rev = "45239225c50247e049892125d281442c084a2a92", features = ["ethers-solc"],default-features = false}
+ethers-core = {git = "https://github.com/polytope-labs/ethers-rs", rev = "45239225c50247e049892125d281442c084a2a92", features = ["ethers-solc"],default-features = false}
+ethereum-triedb = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+sync-committee-primitives = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+sync-committee-verifier = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+sync-committee-prover = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+grandpa-verifier-primitives = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+grandpa-verifier = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+grandpa-prover = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+ismp = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+geth-primitives = { git = "https://github.com/polytope-labs/hyperbridge.git", branch = "polkadot-stable2503", default-features = false }
+prometheus-endpoint = { package = "substrate-prometheus-endpoint", git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503" }
+cumulus-primitives-proof-size-hostfunction = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503", default-features = false }
+finality-grandpa = { version = "0.16.0", default-features = false }
+serde_derive = "1.0.218"
+subxt-signer = { version = "0.43.0", features = ["unstable-eth"] }
+subxt = { version = "0.43.0" }
+subxt-rpcs = {version = "0.43.0", features = ["subxt"]}
+primitive-types = { version = "0.13.1", default-features = false }
+trie-db = { version = "0.30.0", default-features = false }
+rlp-derive = { version = "0.2.0", default-features = false }
+rlp = { version = "0.6.1", default-features = false }
+tokio = { version = "1.44.0", features = ["full", "rt-multi-thread"] }
+env_logger = "0.11.6"
+alloy-core = { version = "1.0.0-rc.1", default-features = false }
+futures-util = "0.3.31"
+reqwest-eventsource = "0.6.0"
+alloy-rlp = { version = "0.3.7", default-features = false }
+alloy-rlp-derive = { version = "0.3.7", default-features = false }
+bls = { package = "bls_on_arkworks", version = "0.2.2", default-features = false }
+alloy-primitives = {version = "0.7.7", features = ["rlp"], default-features = false}
+tonic = {version = "0.13.1", default-features = false}
+prost = {version = "0.13.5", default-features = false}
+prost-types = {version = "0.13.5", default-features = false}
+byteorder = {version = "1.5.0", default-features = false}
+bincode = {version = "2.0.1"}
+secp256k1 = { version = "0.31.0", default-features = false }
+base58 = {version = "0.2.0"}
+rustls = { version = "0.23", features = ["ring"] }
+bs58 = { version = "0.5", default-features = false }
+tracing-subscriber = "0.3.19"
+ethereum = { version = "0.18.2", default-features = false }

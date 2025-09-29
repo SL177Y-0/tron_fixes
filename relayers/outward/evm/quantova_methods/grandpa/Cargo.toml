@@ -1,0 +1,18 @@
+[package]
+name = "grandpa-method"
+version = "0.1.0"
+edition = "2021"
+
+
+[workspace]
+
+[dependencies]
+risc0-zkvm = { version = "2.2.0", default-features = false, features = ["std"] }
+grandpa-primitives = { path = "../../../../../primitives/grandpa" }
+sha3-substrate-hashing = { path = "../../../../../primitives/sha3" }
+bridge-common = { path = "../../../../../primitives/bridge-common" }
+grandpa = { path = "../../../../../lightclients/grandpa" }
+sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2503"}
+scale-codec = { package = "parity-scale-codec", version = "3.7.0", default-features = false, features = ["derive"] }
+primitive-types = {version = "0.13.1", default-features = false}
+ethers-core = { version = "2.0.14", default-features = false }

@@ -1,0 +1,2 @@
+# ALith used for gradium signer
+./target/release/tron-relayer --bridge-contract-address TVoe89YSUg5cK6ht1VBqHBvv154CN9AtjS --tron-rpc-url http://grpc.nile.trongrid.io:50051/ --tron-rpc-token "" --gradium-rpc-url ws://localhost:9944 --gradium-signer-mnemonic "bottom drive obey lake curtain smoke basket hold race lonely fit walk" --gradium-signer-private-key 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  --num-of-block-per-batch 30
